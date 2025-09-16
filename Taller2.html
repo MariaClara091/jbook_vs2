@@ -1,0 +1,1258 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Taller 2: Georreferenciación &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Taller2';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Bienvenidos a mi taller de Georeferenciación" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="My sample book - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Bienvenidos a mi taller de Georeferenciación
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Taller 2: Georreferenciación</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FTaller2.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/Taller2.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Taller 2: Georreferenciación</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="taller-2-georreferenciacion">
+<h1>Taller 2: Georreferenciación<a class="headerlink" href="#taller-2-georreferenciacion" title="Link to this heading">#</a></h1>
+<p><strong>INTERROGANTE DEL TALLER</strong></p>
+<p>¿Cómo se distribuye la incidencia del <strong>COVID 19</strong> por departamentos en Colombia y qué regiones presentan mayor concentración de casos?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<p>Se carga el shapefile:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span> 
+<span class="n">shapefile_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:/Users/Administrador/Downloads/Clase5_Georreferenciación/Clase5_Georreferenciación/coordenadas/COLOMBIA/COLOMBIA.shp&quot;</span>
+<span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">shapefile_path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>OBJECTID</th>
+      <th>DPTO_CCDGO</th>
+      <th>DPTO_NANO_</th>
+      <th>DPTO_CNMBR</th>
+      <th>DPTO_CACTO</th>
+      <th>DPTO_NAREA</th>
+      <th>DPTO_CSMBL</th>
+      <th>DPTO_NANO</th>
+      <th>PAIS_PAIS_</th>
+      <th>SHAPE_Leng</th>
+      <th>SHAPE_Area</th>
+      <th>geometry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>05</td>
+      <td>1886</td>
+      <td>ANTIOQUIA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>6.306333e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>1</td>
+      <td>21.137035</td>
+      <td>5.155783</td>
+      <td>POLYGON ((-76.40481 8.85708, -76.4044 8.85625,...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>08</td>
+      <td>1910</td>
+      <td>ATLANTICO</td>
+      <td>Ley 21 de 1910</td>
+      <td>3.326730e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>2</td>
+      <td>2.461077</td>
+      <td>0.274825</td>
+      <td>POLYGON ((-74.82969 11.04992, -74.82937 11.049...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>11</td>
+      <td>0</td>
+      <td>BOGOTA D.C.</td>
+      <td>None</td>
+      <td>1.633209e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>3</td>
+      <td>3.731288</td>
+      <td>0.133045</td>
+      <td>POLYGON ((-74.07274 4.83565, -74.07217 4.83505...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>13</td>
+      <td>1886</td>
+      <td>BOLIVAR</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.666559e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>4</td>
+      <td>15.706980</td>
+      <td>2.191055</td>
+      <td>MULTIPOLYGON (((-75.24966 10.79804, -75.24926 ...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>15</td>
+      <td>1886</td>
+      <td>BOYACA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.307705e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>5</td>
+      <td>15.280968</td>
+      <td>1.883315</td>
+      <td>POLYGON ((-72.01129 7.00944, -72.01029 7.00912...</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(33, 12)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;geopandas.geodataframe.GeoDataFrame&#39;&gt;
+RangeIndex: 33 entries, 0 to 32
+Data columns (total 12 columns):
+ #   Column      Non-Null Count  Dtype   
+---  ------      --------------  -----   
+ 0   OBJECTID    33 non-null     int32   
+ 1   DPTO_CCDGO  33 non-null     object  
+ 2   DPTO_NANO_  33 non-null     int32   
+ 3   DPTO_CNMBR  33 non-null     object  
+ 4   DPTO_CACTO  31 non-null     object  
+ 5   DPTO_NAREA  33 non-null     float64 
+ 6   DPTO_CSMBL  33 non-null     object  
+ 7   DPTO_NANO   33 non-null     int32   
+ 8   PAIS_PAIS_  33 non-null     object  
+ 9   SHAPE_Leng  33 non-null     float64 
+ 10  SHAPE_Area  33 non-null     float64 
+ 11  geometry    33 non-null     geometry
+dtypes: float64(3), geometry(1), int32(3), object(5)
+memory usage: 2.8+ KB
+</pre></div>
+</div>
+</div>
+</div>
+<p>Para el taller escogí la base de datos del portal Salud (INS / SIVIGILA) sobre el reporte de casos de Covid 19 del año 2021. Aquí se muestra la información de la base de datos de resultados:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ruta</span> <span class="o">=</span> <span class="s2">&quot;COVID_2021_21_31.csv&quot;</span>  
+<span class="c1"># Leer solo 500,000 filas</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ruta</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;latin1&quot;</span><span class="p">,</span> <span class="n">nrows</span><span class="o">=</span><span class="mi">500000</span><span class="p">,</span> <span class="n">low_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Filas y columnas:&quot;</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Filas y columnas: (500000, 23)
+</pre></div>
+</div>
+</div>
+</div>
+<p>En este paso la muestra fue de 500.000 pues la base tiene una cantidad de aprox. 5 millones de datos, y mi dispositivo no pudo correr esa gran cantidad, y para no desperdiciar tan buena base y estudio, decidí unas solo 500.000 datos de la base.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(500000, 23)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con eso claro, vemos la naturaleza de los datos y las principales características:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fecha_hoy_casos</th>
+      <th>Caso</th>
+      <th>Fecha Not</th>
+      <th>Departamento</th>
+      <th>Departamento_nom</th>
+      <th>Ciudad_municipio</th>
+      <th>Ciudad_municipio_nom</th>
+      <th>Edad</th>
+      <th>unidad_medida</th>
+      <th>Sexo</th>
+      <th>...</th>
+      <th>Pais_viajo_1_cod</th>
+      <th>Pais_viajo_1_nom</th>
+      <th>Recuperado</th>
+      <th>Fecha_inicio_sintomas</th>
+      <th>Fecha_muerte</th>
+      <th>Fecha_diagnostico</th>
+      <th>Fecha_recuperado</th>
+      <th>Tipo_recuperacion</th>
+      <th>per_etn_</th>
+      <th>nom_grupo_</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>6/3/2020 0:00:00</td>
+      <td>1</td>
+      <td>2/3/2020 0:00:00</td>
+      <td>11</td>
+      <td>BOGOTA</td>
+      <td>11001</td>
+      <td>BOGOTA</td>
+      <td>19</td>
+      <td>1</td>
+      <td>F</td>
+      <td>...</td>
+      <td>380.0</td>
+      <td>ITALIA</td>
+      <td>Recuperado</td>
+      <td>27/2/2020 0:00:00</td>
+      <td>NaN</td>
+      <td>6/3/2020 0:00:00</td>
+      <td>13/3/2020 0:00:00</td>
+      <td>PCR</td>
+      <td>6</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>9/3/2020 0:00:00</td>
+      <td>2</td>
+      <td>6/3/2020 0:00:00</td>
+      <td>76</td>
+      <td>VALLE</td>
+      <td>76111</td>
+      <td>BUGA</td>
+      <td>34</td>
+      <td>1</td>
+      <td>M</td>
+      <td>...</td>
+      <td>724.0</td>
+      <td>ESPAÑA</td>
+      <td>Recuperado</td>
+      <td>4/3/2020 0:00:00</td>
+      <td>NaN</td>
+      <td>9/3/2020 0:00:00</td>
+      <td>19/3/2020 0:00:00</td>
+      <td>PCR</td>
+      <td>5</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>9/3/2020 0:00:00</td>
+      <td>3</td>
+      <td>7/3/2020 0:00:00</td>
+      <td>5</td>
+      <td>ANTIOQUIA</td>
+      <td>5001</td>
+      <td>MEDELLIN</td>
+      <td>50</td>
+      <td>1</td>
+      <td>F</td>
+      <td>...</td>
+      <td>724.0</td>
+      <td>ESPAÑA</td>
+      <td>Recuperado</td>
+      <td>29/2/2020 0:00:00</td>
+      <td>NaN</td>
+      <td>9/3/2020 0:00:00</td>
+      <td>15/3/2020 0:00:00</td>
+      <td>PCR</td>
+      <td>6</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>11/3/2020 0:00:00</td>
+      <td>4</td>
+      <td>9/3/2020 0:00:00</td>
+      <td>5</td>
+      <td>ANTIOQUIA</td>
+      <td>5001</td>
+      <td>MEDELLIN</td>
+      <td>55</td>
+      <td>1</td>
+      <td>M</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Recuperado</td>
+      <td>6/3/2020 0:00:00</td>
+      <td>NaN</td>
+      <td>11/3/2020 0:00:00</td>
+      <td>26/3/2020 0:00:00</td>
+      <td>PCR</td>
+      <td>6</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>11/3/2020 0:00:00</td>
+      <td>5</td>
+      <td>9/3/2020 0:00:00</td>
+      <td>5</td>
+      <td>ANTIOQUIA</td>
+      <td>5001</td>
+      <td>MEDELLIN</td>
+      <td>25</td>
+      <td>1</td>
+      <td>M</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Recuperado</td>
+      <td>8/3/2020 0:00:00</td>
+      <td>NaN</td>
+      <td>11/3/2020 0:00:00</td>
+      <td>23/3/2020 0:00:00</td>
+      <td>PCR</td>
+      <td>6</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 23 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 500000 entries, 0 to 499999
+Data columns (total 23 columns):
+ #   Column                 Non-Null Count   Dtype  
+---  ------                 --------------   -----  
+ 0   fecha_hoy_casos        500000 non-null  object 
+ 1   Caso                   500000 non-null  int64  
+ 2   Fecha Not              500000 non-null  object 
+ 3   Departamento           500000 non-null  int64  
+ 4   Departamento_nom       500000 non-null  object 
+ 5   Ciudad_municipio       500000 non-null  int64  
+ 6   Ciudad_municipio_nom   500000 non-null  object 
+ 7   Edad                   500000 non-null  int64  
+ 8   unidad_medida          500000 non-null  int64  
+ 9   Sexo                   500000 non-null  object 
+ 10  Fuente_tipo_contagio   500000 non-null  object 
+ 11  Ubicacion              496278 non-null  object 
+ 12  Estado                 496278 non-null  object 
+ 13  Pais_viajo_1_cod       936 non-null     float64
+ 14  Pais_viajo_1_nom       936 non-null     object 
+ 15  Recuperado             497392 non-null  object 
+ 16  Fecha_inicio_sintomas  461733 non-null  object 
+ 17  Fecha_muerte           22792 non-null   object 
+ 18  Fecha_diagnostico      496195 non-null  object 
+ 19  Fecha_recuperado       478322 non-null  object 
+ 20  Tipo_recuperacion      478322 non-null  object 
+ 21  per_etn_               500000 non-null  int64  
+ 22  nom_grupo_             14530 non-null   object 
+dtypes: float64(1), int64(6), object(16)
+memory usage: 87.7+ MB
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con esta información pude identificar la información de la base en cuestión:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fecha_hoy_casos</span></code>: Fecha de reporte del caso en el sistema.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">caso</span></code>: Identificador único del caso.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fecha_not</span></code>: Fecha de notificación del caso.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">departamento</span></code>: Código numérico del departamento donde se reporta el caso.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">departamento_nom</span></code>: Nombre del departamento.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ciudad_municipio</span></code>: Código del municipio.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ciudad_municipio_nom</span></code>: Nombre del municipio.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">edad</span></code>: Edad del paciente.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unidad_medida</span></code>: Unidad de medida usada en la edad (ejemplo: 1 = años, 2 = meses, etc.).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sexo</span></code>: Género del paciente.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fuente_tipo_contagio</span></code>: Tipo de contagio (importado, en estudio, relacionado).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ubicacion</span></code>: Estado actual del paciente (Casa, Hospital, UCI, etc.).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">estado</span></code>: Estado final del paciente (Activo, Recuperado, Fallecido).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pais_viajo_1_cod</span></code>: Código del país de viaje asociado.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pais_viajo_1_nom</span></code>: Nombre del país de viaje asociado.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recuperado</span></code>: Condición de recuperación (Sí, No, En proceso).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fecha_inicio_sintomas</span></code>: Fecha de aparición de síntomas.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fecha_muerte</span></code>: Fecha de defunción del paciente.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fecha_diagnostico</span></code>: Fecha en que se confirmó el diagnóstico.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fecha_recuperado</span></code>: Fecha en que el paciente fue declarado recuperado.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tipo_recuperacion</span></code>: Declaración de la recuperación del paciente
+(alta epidemiológica, PCR negativo, alta clínica, seguimiento domiciliario, etc.).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">per_etn_</span></code>: Pertenencia étnica.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nom_grupo_</span></code>: Nombre del grupo étnico asociado.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># duplicados y nulos</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Duplicados:&quot;</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nulos por columna:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Duplicados: 0
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Nulos por columna:
+ fecha_hoy_casos               0
+Caso                          0
+Fecha Not                     0
+Departamento                  0
+Departamento_nom              0
+Ciudad_municipio              0
+Ciudad_municipio_nom          0
+Edad                          0
+unidad_medida                 0
+Sexo                          0
+Fuente_tipo_contagio          0
+Ubicacion                  3722
+Estado                     3722
+Pais_viajo_1_cod         499064
+Pais_viajo_1_nom         499064
+Recuperado                 2608
+Fecha_inicio_sintomas     38267
+Fecha_muerte             477208
+Fecha_diagnostico          3805
+Fecha_recuperado          21678
+Tipo_recuperacion         21678
+per_etn_                      0
+nom_grupo_               485470
+dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p>Siendo mis variables de interés <code class="docutils literal notranslate"><span class="pre">Departamento</span></code> (siendo los códigos de los departamentos), y <code class="docutils literal notranslate"><span class="pre">Caso</span></code>, siendo el indicador de aparición de casos de personas con enfermedad, ambas no tienen datos faltantes, no es necesaria la imputación.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">munic_1</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">]</span>
+<span class="n">munic_1</span>
+
+<span class="n">mal_car</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;á&#39;</span><span class="p">,</span> <span class="s1">&#39;é&#39;</span><span class="p">,</span> <span class="s1">&#39;í&#39;</span><span class="p">,</span> <span class="s1">&#39;ó&#39;</span><span class="p">,</span> <span class="s1">&#39;ú&#39;</span><span class="p">,</span> <span class="s1">&#39;ñ&#39;</span><span class="p">,</span> <span class="s1">&#39;ü&#39;</span><span class="p">]</span>  
+<span class="n">bien_car</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;e&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="s1">&#39;u&#39;</span><span class="p">,</span> <span class="s1">&#39;n&#39;</span><span class="p">,</span> <span class="s1">&#39;u&#39;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mal_car</span><span class="p">)):</span> 
+    <span class="n">munic_1</span> <span class="o">=</span> <span class="n">munic_1</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">mal_car</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">bien_car</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> 
+                                                                           
+<span class="n">munic_1</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1                      atlantico
+2                    bogota d.c.
+3                        bolivar
+4                         boyaca
+5                         caldas
+6                        caqueta
+7                          cauca
+8                          cesar
+9                        cordoba
+10                  cundinamarca
+11                         choco
+12                         huila
+13                    la guajira
+14                     magdalena
+15                          meta
+16                        nari?o
+17            norte de santander
+18                       quindio
+19                     risaralda
+20                     santander
+21                         sucre
+22                        tolima
+23               valle del cauca
+24                        arauca
+25                      casanare
+26                      putumayo
+27                      amazonas
+28                       guainia
+29                      guaviare
+30                        vaupes
+31                       vichada
+32    archipielago de san andres
+Name: DPTO_CNMBR, dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span><span class="p">[</span><span class="s1">&#39;DPTO_CNMBR&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s1">&#39;NARI?O&#39;</span><span class="p">:</span> <span class="s1">&#39;NARIÑO&#39;</span><span class="p">,</span> <span class="s1">&#39;NORTE DE SANTANDER&#39;</span><span class="p">:</span> <span class="s1">&#39;NORTE SANTANDER&#39;</span><span class="p">,</span> <span class="s1">&#39;BOGOTA D.C.&#39;</span><span class="p">:</span><span class="s1">&#39;BOGOTÁ&#39;</span><span class="p">,</span> <span class="s1">&#39;ARCHIPIELAGO DE SAN ANDRES&#39;</span><span class="p">:</span> <span class="s1">&#39;SAN ANDRES&#39;</span><span class="p">,</span> <span class="s1">&#39;VALLE DEL CAUCA&#39;</span><span class="p">:</span><span class="s1">&#39;VALLE&#39;</span><span class="p">},</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">munic_2</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s1">&#39;DPTO_CNMBR&#39;</span><span class="p">]</span>
+<span class="n">munic_2</span>
+<span class="n">mal_car</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;á&#39;</span><span class="p">,</span> <span class="s1">&#39;é&#39;</span><span class="p">,</span> <span class="s1">&#39;í&#39;</span><span class="p">,</span> <span class="s1">&#39;ó&#39;</span><span class="p">,</span> <span class="s1">&#39;ú&#39;</span><span class="p">,</span> <span class="s1">&#39;ñ&#39;</span><span class="p">,</span> <span class="s1">&#39;ü&#39;</span><span class="p">]</span>  
+<span class="n">bien_car</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;e&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="s1">&#39;u&#39;</span><span class="p">,</span> <span class="s1">&#39;n&#39;</span><span class="p">,</span> <span class="s1">&#39;u&#39;</span><span class="p">]</span> 
+
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mal_car</span><span class="p">)):</span>
+    <span class="n">munic_2</span> <span class="o">=</span> <span class="n">munic_2</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">mal_car</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">bien_car</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> 
+                                                                           
+<span class="n">munic_2</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0           antioquia
+1           atlantico
+2              bogotá
+3             bolivar
+4              boyaca
+5              caldas
+6             caqueta
+7               cauca
+8               cesar
+9             cordoba
+10       cundinamarca
+11              choco
+12              huila
+13         la guajira
+14          magdalena
+15               meta
+16             narino
+17    norte santander
+18            quindio
+19          risaralda
+20          santander
+21              sucre
+22             tolima
+23              valle
+24             arauca
+25           casanare
+26           putumayo
+27           amazonas
+28            guainia
+29           guaviare
+30             vaupes
+31            vichada
+Name: DPTO_CNMBR, dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<p>Ahora hago prueba de normalidad para ver si la variable de <code class="docutils literal notranslate"><span class="pre">Caso</span></code> necesita o no método de imputación para el estudio. Así que hago la prueba de Kolmogorov-Smirnov para verificar su distribución.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">normalidad_kstest</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  
+    <span class="n">estadistico</span><span class="p">,</span> <span class="n">p_valor</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">kstest</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s1">&#39;norm&#39;</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">data</span><span class="p">)))</span>
+
+    <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.05</span> 
+
+    <span class="k">if</span> <span class="n">p_valor</span> <span class="o">&gt;</span> <span class="n">alpha</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No se rechaza la hipótesis nula: Los datos siguen una distribución normal (p-valor =&quot;</span><span class="p">,</span> <span class="n">p_valor</span><span class="p">,</span> <span class="s2">&quot;)&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Se rechaza la hipótesis nula: Los datos no siguen una distribución normal (p-valor =&quot;</span><span class="p">,</span> <span class="n">p_valor</span><span class="p">,</span> <span class="s2">&quot;)&quot;</span><span class="p">)</span>
+        
+<span class="n">normalidad_kstest</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Caso&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se rechaza la hipótesis nula: Los datos no siguen una distribución normal (p-valor = 0.0 )
+</pre></div>
+</div>
+</div>
+</div>
+<p>Al no ser normal, vemos graficamente la distribución para confirmar:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">distribucion_graficar</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Distribución de los datos&#39;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Valores&#39;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Frecuencia&#39;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    
+<span class="n">distribucion_graficar</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Caso&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/bcdd27bad2084566c9233d045ba2742b8fa94ebeb03d7efb4313695fb514fd94.png" src="_images/bcdd27bad2084566c9233d045ba2742b8fa94ebeb03d7efb4313695fb514fd94.png" />
+</div>
+</div>
+<p>Confirmamos que no siguen una distribución normal, pero como nuestro contexto es gráfico, no es necesario hacer una imputación u otro test para su buena función.</p>
+<p>Ahora hacemos el merge del shapefile con mi df utilizando como clave de enlace la variable Departamento.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;codigo_dpto&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Departamento&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;DPTO_CCDGO&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;DPTO_CCDGO&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mapa_casos</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;codigo_dpto&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;casos&quot;</span><span class="p">),</span>
+                        <span class="n">left_on</span><span class="o">=</span><span class="s2">&quot;DPTO_CCDGO&quot;</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">&quot;codigo_dpto&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">casos_por_dpto</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;codigo_dpto&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;casos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mapa_casos</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">casos_por_dpto</span><span class="p">,</span>
+                        <span class="n">left_on</span><span class="o">=</span><span class="s2">&quot;DPTO_CCDGO&quot;</span><span class="p">,</span> 
+                        <span class="n">right_on</span><span class="o">=</span><span class="s2">&quot;codigo_dpto&quot;</span><span class="p">,</span> 
+                        <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con esto hecho, hacemos el mapa coroplético del porcentaje de casos de COVID 19 por departamento</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># porcentaje de casos por departamento</span>
+<span class="n">total_casos</span> <span class="o">=</span> <span class="n">mapa_casos</span><span class="p">[</span><span class="s2">&quot;casos&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">mapa_casos</span><span class="p">[</span><span class="s2">&quot;porcentaje&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">mapa_casos</span><span class="p">[</span><span class="s2">&quot;casos&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">total_casos</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+
+<span class="n">mapa_casos</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">column</span><span class="o">=</span><span class="s2">&quot;casos&quot;</span><span class="p">,</span> 
+                <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;OrRd&quot;</span><span class="p">,</span> 
+                <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;Quantiles&quot;</span><span class="p">,</span> 
+                <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> 
+                <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> 
+                <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Distribución de casos de COVID-19 por departamento</span><span class="se">\n</span><span class="s2">Colombia 2021&quot;</span><span class="p">,</span> 
+             <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">&quot;off&quot;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">mapa_casos</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">y</span>
+    <span class="n">nombre</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>  
+    <span class="n">porc</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;porcentaje&quot;</span><span class="p">]</span>
+    
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">porc</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">,</span> 
+            <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span> 
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> 
+            <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
+            <span class="n">weight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span> <span class="k">if</span> <span class="n">porc</span> <span class="o">&gt;</span> <span class="mi">5</span> <span class="k">else</span> <span class="s1">&#39;normal&#39;</span><span class="p">,</span>  
+            <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">&quot;round,pad=0.2&quot;</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/8a957b68f17490c906758b4f84e86c547c65c0562187df8b48e74755a3b3f6c5.png" src="_images/8a957b68f17490c906758b4f84e86c547c65c0562187df8b48e74755a3b3f6c5.png" />
+</div>
+</div>
+<p>El mapa coroplético muestra una distribución desigual de casos de COVID-19 durante el 2021. Se ve que la mayoría de los casos de concentran en los centros urbanos y corredores de movilidad del país, es decir, los principales departamentos con ciudades capitales.</p>
+<p>Se ve que Bogotá concentró el 40% d elos casos de todos los casos nacionales, los departamentos de Antioquia y Valle del Cauca suman un 22% de los casos. Los 5 departamentos más importantes, siendo Cundinamarca, Antioquia, Valle del Cauca, Atlántico y Córdona acumularon más del 65% de los casos nacional, mientras que los otros 20 departamentos aprox. presentan menos del 10% de los casos.</p>
+<p>Por estos análisis, la pandemia evidenció desigualdades estructurales en el país, pudiendo ser causas como inequidades preexistentes en acceso a salud y desarrollo económico.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top10</span> <span class="o">=</span> <span class="n">mapa_casos</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;casos&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">top10</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">],</span> <span class="n">top10</span><span class="p">[</span><span class="s2">&quot;casos&quot;</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tomato&quot;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Top 10 departamentos con más casos de COVID-19&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Número de casos&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Departamento&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>  
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">top10</span><span class="p">[</span><span class="s2">&quot;casos&quot;</span><span class="p">]):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/00a6b8f26a55c5daf374c45c3d64ea1dc29a72cec390daeab989856013d41fb1.png" src="_images/00a6b8f26a55c5daf374c45c3d64ea1dc29a72cec390daeab989856013d41fb1.png" />
+</div>
+</div>
+<p>Analizando el Top 10 de departamentos muestra que los 3 principales departamentos (Bogotá, Antioquia, Valle) concentran 60% de los casos mostrados. En la región Caribe se muestra alta afectación con 3 departamentos. Y Bogotá tiene 1.65 veces más casos que Antioquia</p>
+<p>Las principales regiones de concentración fueron</p>
+<ol class="arabic simple">
+<li><p>Bogotá D.C. con 65,908 casos, siendo el 40% del total</p></li>
+<li><p>Departamento de Antioquia con 39,941 casos, siendo el 15% del total</p></li>
+<li><p>Valle del Cauca con 27,108 casos, siendo el 7% del total</p></li>
+<li><p>Atlántico con 17,058 casos</p></li>
+<li><p>Córdoba con 15,566 casos</p></li>
+</ol>
+<p>Se ven desigualdades marcadas pues hubo una brecha de 12,600 de 1 entre el departamento con más casos, como Bogotá con 65,908, y los menos afectados como los departamentos amazónicos con aprox. 5 casos.</p>
+<p>Algunos factores que podrían explicar estas diferencias puede ser:</p>
+<ul class="simple">
+<li><p>Conectividad aérea y terrestre</p></li>
+<li><p>Aislamiento natural de periferias</p></li>
+<li><p>Acceso a servicios de salud</p></li>
+<li><p>La gran densidad en centros urbanos</p></li>
+<li><p>Dificultad para distanciamiento social en áreas marginales</p></li>
+</ul>
+<p>Gracias a la georreferenciación se permitió que se visualizaran las desigualdades  evidentes en tablas del top 10. Tambien a identificar patrones espaciales de la transmisión del Covid 19 en las áreas urbanas, y así contextualizar políticas públicas según realidades regionales con más casos.</p>
+<p>Por ello, la pandemia no afectó uniformemente en todo el país, sino que se reprodujo en las desigualdades territoriales como lo son las capitales departamentale, donde la geografía actuó como determinante social de la salud de todos los habitantes de Colombia.</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bienvenidos a mi taller de Georeferenciación</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
